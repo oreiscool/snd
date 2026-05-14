@@ -1,7 +1,7 @@
 class Device {
   String name;
-  String ipAddress;
-  String port;
+  String? ipAddress;
+  int port;
 
   Device({required this.name, required this.ipAddress, required this.port});
 }
