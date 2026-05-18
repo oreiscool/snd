@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:snd/services/server_service.dart';
+import 'package:snd/services/transfer_service.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -10,6 +11,16 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final ServerService _serverService = ServerService();
+  final TransferService _transferService = TransferService();
+
+  Widget _pickFileButton() {
+    return ElevatedButton(
+      onPressed: () async {
+        await _transferService.pickAndSendFile();
+      },
+      child: const Text('Pick File'),
+    );
+  }
 
   Widget _startButton() {
     return ElevatedButton(
@@ -26,6 +37,13 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: _startButton()));
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [_startButton(), _pickFileButton()],
+        ),
+      ),
+    );
   }
 }

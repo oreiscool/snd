@@ -8,9 +8,13 @@ environment:
 
 dependencies:
   bonsoir: ^6.1.0
+  dio: ^5.9.2
+  file_picker: ^11.0.2
+  file_save_directory: ^1.0.4
   flutter:
     sdk: flutter
   shelf: ^1.4.2
+  shelf_multipart: ^2.0.1
   shelf_router: ^1.1.4
 
 dev_dependencies:

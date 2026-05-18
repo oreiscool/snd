@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as io;
 import 'package:shelf_router/shelf_router.dart' as srf;
+import 'package:shelf_multipart/shelf_multipart.dart';
+import 'package:file_save_directory/file_save_directory.dart';
 
 class ServerService {
   HttpServer? server;
@@ -14,7 +16,23 @@ class ServerService {
     return Response.ok('Request received!');
   }
 
-  Response _handleUpload(Request request) {
+  Future<Response> _handleUpload(Request request) async {
+    if (request.multipart() case var multipart?) {
+      await for (final part in multipart.parts) {
+        final headers = part.headers;
+        final bytes = await part.readBytes();
+        debugPrint(headers['content-disposition']);
+        final filename = headers['content-disposition']
+            ?.split('filename=')[1]
+            .replaceAll('"', '');
+        await FileSaveDirectory.instance.saveFile(
+          fileName: filename!,
+          fileBytes: bytes,
+          location: SaveLocation.downloads,
+        );
+        debugPrint('Saved to: ${SaveLocation.downloads}/$filename');
+      }
+    }
     return Response.ok('Upload received!');
   }
 
