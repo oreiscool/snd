@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:bonsoir/bonsoir.dart';
 import 'package:flutter/material.dart';
 import 'package:snd/models/device.dart';
+import '../services/network_service.dart';
 
 class DiscoveryService {
   BonsoirBroadcast? _broadcast;
@@ -9,8 +10,9 @@ class DiscoveryService {
   final deviceNotifier = ValueNotifier<List<Device>>([]);
 
   Future<void> startBroadcast() async {
+    var deviceName = await NetworkService().getDeviceName();
     final service = BonsoirService(
-      name: 'My Device',
+      name: deviceName ?? 'Unknown Device',
       type: '_snd._tcp',
       port: 8080,
     );
