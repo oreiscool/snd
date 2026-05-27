@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'dart:convert';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as io;
@@ -11,9 +13,19 @@ class ServerService {
   bool _isRunning = false;
   bool get isRunning => _isRunning;
   var router = srf.Router();
+  Completer<bool>? _transferCompleter;
 
-  Response _handleRequest(Request request) {
-    return Response.ok('Request received!');
+  Future<Response> _handleRequest(Request request) async {
+    _transferCompleter = Completer<bool>();
+    final body = await request.readAsString();
+    final data = jsonDecode(body);
+    debugPrint(data['name']);
+    debugPrint(data['size'].toString());
+    debugPrint(data['device']);
+    final accepted = await _transferCompleter!.future;
+    return accepted
+        ? Response.ok('Request accepted, ready for upload!')
+        : Response.forbidden('Request denied by user.');
   }
 
   Future<Response> _handleUpload(Request request) async {
@@ -58,5 +70,9 @@ class ServerService {
     _isRunning = false;
     await server?.close();
     debugPrint('Server stopped');
+  }
+
+  void respondToRequest(bool accepted) {
+    _transferCompleter?.complete(accepted);
   }
 }

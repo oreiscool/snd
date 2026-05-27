@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:bonsoir/bonsoir.dart';
 import 'package:flutter/material.dart';
-import 'package:snd/models/device.dart';
+import '../models/device.dart';
 import '../services/network_service.dart';
 
 class DiscoveryService {
