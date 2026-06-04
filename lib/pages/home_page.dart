@@ -16,7 +16,7 @@ class _HomePageState extends State<HomePage> {
   Widget _pickFileButton() {
     return ElevatedButton(
       onPressed: () async {
-        await _transferService.pickAndSendFile();
+        // await _transferService.pickAndSendFile();
       },
       child: const Text('Pick File'),
     );
